@@ -66,7 +66,13 @@ class MainActivity : ComponentActivity() {
     private fun telaDoAviso(intent: Intent?): Tela? {
         val caminho = intent?.getStringExtra(EXTRA_ABRIR) ?: return null
         intent.removeExtra(EXTRA_ABRIR)
+        intent.getStringExtra(EXTRA_FECHAR_AVISO)?.let { Notificador.cancelar(this, it) }
+        intent.removeExtra(EXTRA_FECHAR_AVISO)
         return when {
+            caminho.startsWith("/novo-lead") -> {
+                val u = Uri.parse("leadsimoveis://app$caminho")
+                Tela.FormLead(null, u.getQueryParameter("telefone")?.ifBlank { null }, u.getQueryParameter("nome")?.ifBlank { null })
+            }
             caminho.startsWith("/leads/") -> Tela.Lead(caminho.removePrefix("/leads/"))
             caminho.startsWith("/notificacoes") -> Tela.Avisos
             else -> Tela.Inicio
@@ -122,5 +128,6 @@ class MainActivity : ComponentActivity() {
 
     companion object {
         const val EXTRA_ABRIR = "abrir"
+        const val EXTRA_FECHAR_AVISO = "fechar_aviso"
     }
 }

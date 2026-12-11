@@ -47,6 +47,7 @@ class AcaoWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, 
         "compareceu" to "Marcado: compareceu.",
         "nao_compareceu" to "Marcado: não compareceu. A mensagem de reagendamento foi para a fila.",
         "ignorar" to "Aviso ignorado.",
+        "nao_lead" to "Certo, não vou perguntar mais sobre esse número.",
     )
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {

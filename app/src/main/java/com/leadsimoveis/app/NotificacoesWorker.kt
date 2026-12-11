@@ -46,7 +46,10 @@ class NotificacoesWorker(ctx: Context, params: WorkerParameters) : CoroutineWork
             if (id in vistas) continue
             Notificador.mostrar(
                 ctx,
-                Notificador.Aviso(id, o.optString("tipo"), o.optString("titulo"), o.optString("mensagem"), o.optString("lead_id")),
+                Notificador.Aviso(
+                    id, o.optString("tipo"), o.optString("titulo"), o.optString("mensagem"), o.optString("lead_id"),
+                    o.optString("telefone"), o.optString("lead_nome"),
+                ),
             )
             vistas.add(id)
         }

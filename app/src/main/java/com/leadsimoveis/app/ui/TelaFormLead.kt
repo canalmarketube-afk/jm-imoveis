@@ -54,11 +54,11 @@ import com.leadsimoveis.app.dados.Telefone
 import kotlinx.coroutines.launch
 
 @Composable
-fun TelaFormLead(id: String?, aoSalvar: (Lead) -> Unit) {
+fun TelaFormLead(id: String?, telefoneInicial: String? = null, nomeInicial: String? = null, aoSalvar: (Lead) -> Unit) {
     val app = LocalApp.current
     val escopo = rememberCoroutineScope()
-    var nome by remember { mutableStateOf("") }
-    var telefone by remember { mutableStateOf("") }
+    var nome by remember { mutableStateOf(nomeInicial ?: "") }
+    var telefone by remember { mutableStateOf(telefoneInicial?.let { Telefone.formatar(it) } ?: "") }
     var origem by remember { mutableStateOf("organico") }
     var campanhaId by remember { mutableStateOf<String?>(null) }
     var regiaoId by remember { mutableStateOf<String?>(null) }
@@ -111,6 +111,14 @@ fun TelaFormLead(id: String?, aoSalvar: (Lead) -> Unit) {
 
     Column(Modifier.fillMaxSize().imePadding()) {
         BarraVoltar(if (id == null) "Novo lead" else "Editar lead", aoVoltar = { app.voltar() })
+        if (id == null && telefoneInicial != null) {
+            Text(
+                "Número que mandou mensagem no WhatsApp. Complete o resto e salve.",
+                fontSize = 13.sp,
+                color = Cores.Verde,
+                modifier = Modifier.padding(horizontal = 20.dp).padding(bottom = 6.dp),
+            )
+        }
         if (!carregado) {
             Carregando(Modifier.weight(1f))
         } else {

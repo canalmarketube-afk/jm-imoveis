@@ -59,7 +59,7 @@ sealed interface Tela {
     data object Fila : Tela
     data object Mais : Tela
     data class Lead(val id: String) : Tela
-    data class FormLead(val id: String?) : Tela
+    data class FormLead(val id: String?, val telefone: String? = null, val nome: String? = null) : Tela
     data object Campanhas : Tela
     data object RegioesPropostas : Tela
     data object Configuracoes : Tela
@@ -121,7 +121,7 @@ private fun Principal(telaInicial: Tela?, aoSair: () -> Unit) {
                 Tela.Fila -> TelaFila()
                 Tela.Mais -> TelaMais(aoSair = aoSair)
                 is Tela.Lead -> TelaLead(t.id)
-                is Tela.FormLead -> TelaFormLead(t.id, aoSalvar = { lead ->
+                is Tela.FormLead -> TelaFormLead(t.id, t.telefone, t.nome, aoSalvar = { lead ->
                     pilha.removeAt(pilha.lastIndex)
                     if (t.id == null) pilha.add(Tela.Lead(lead.id))
                     atualizar++
