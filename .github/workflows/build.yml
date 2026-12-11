@@ -29,7 +29,22 @@ jobs:
           gradle-version: '8.9'
 
       - name: Montar o app
-        run: gradle assembleRelease --no-daemon --stacktrace
+        run: |
+          set -o pipefail
+          gradle assembleRelease --no-daemon 2>&1 | tee build.log
+
+      - name: Guardar o erro da montagem
+        if: failure()
+        run: |
+          grep -E "^e: |error:|FAILURE|What went wrong" -A3 build.log | head -300 > erro.txt || true
+          tail -150 build.log >> erro.txt
+          git config user.name "robo-build"
+          git config user.email "robo-build@users.noreply.github.com"
+          git checkout --orphan build-logs-${{ github.run_number }}
+          git rm -rf --cached . > /dev/null
+          git add -f erro.txt
+          git commit -m "Erro da montagem ${{ github.run_number }}"
+          git push -f origin HEAD:refs/heads/build-logs
 
       - name: Renomear APK
         run: cp app/build/outputs/apk/release/app-release.apk LeadsImoveis-v${{ github.run_number }}.apk
