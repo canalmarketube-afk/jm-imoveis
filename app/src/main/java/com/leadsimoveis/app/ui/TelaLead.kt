@@ -175,6 +175,10 @@ fun TelaLead(id: String) {
                             escolherDataHora()
                         }
                     }
+                    Spacer(Modifier.height(14.dp))
+                    BotaoContorno("📋  Solicitar dados", Cores.Azul, Modifier.fillMaxWidth(), !ocupado) {
+                        executar("Pedido de dados na fila. O robô envia em instantes.") { Repo.acaoLead(id, "solicitar_dados") }
+                    }
                 }
             }
 
@@ -241,6 +245,7 @@ fun TelaLead(id: String) {
                     LinhaInfo("Primeiro contato", l.primeiroContatoEm?.let { Datas.curta(it) })
                     LinhaInfo("Cutucado", l.cutucadoEm?.let { Datas.curta(it) })
                     LinhaInfo("Proposta enviada", l.oportunidadeEnviadaEm?.let { Datas.curta(it) })
+                    LinhaInfo("Dados solicitados", l.dadosSolicitadosEm?.let { Datas.curta(it) })
                     if (!l.observacoes.isNullOrBlank()) {
                         HorizontalDivider(Modifier.padding(vertical = 8.dp), color = Cores.Linha)
                         Text(l.observacoes, style = MaterialTheme.typography.bodyMedium)
@@ -357,6 +362,7 @@ fun tipoEnvio(t: String) = when (t) {
     "cutucar" -> "Cutucada"
     "oportunidade" -> "Proposta"
     "reagendamento" -> "Senti sua falta"
+    "solicitar_dados" -> "Solicitar dados"
     else -> "Mensagem"
 }
 

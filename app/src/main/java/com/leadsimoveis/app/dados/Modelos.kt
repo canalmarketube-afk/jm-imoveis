@@ -34,6 +34,7 @@ data class Lead(
     val primeiroContatoEm: String?,
     val cutucadoEm: String?,
     val oportunidadeEnviadaEm: String?,
+    val dadosSolicitadosEm: String?,
     val criadoEm: String?,
 ) {
     companion object {
@@ -57,6 +58,7 @@ data class Lead(
             primeiroContatoEm = o.s("primeiro_contato_em"),
             cutucadoEm = o.s("cutucado_em"),
             oportunidadeEnviadaEm = o.s("oportunidade_enviada_em"),
+            dadosSolicitadosEm = o.s("dados_solicitados_em"),
             criadoEm = o.s("created_date"),
         )
     }
