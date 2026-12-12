@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.rounded.Campaign
+import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Place
 import androidx.compose.material.icons.rounded.Settings
@@ -28,6 +29,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -35,6 +38,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +52,7 @@ import androidx.compose.ui.unit.sp
 import com.leadsimoveis.app.Sessao
 import com.leadsimoveis.app.dados.Datas
 import com.leadsimoveis.app.dados.Repo
+import kotlinx.coroutines.launch
 
 @Composable
 fun TelaMais(aoSair: () -> Unit) {
@@ -55,6 +60,7 @@ fun TelaMais(aoSair: () -> Unit) {
     val ctx = LocalContext.current
     var dados by remember { mutableStateOf(Repo.ultimoInicio) }
     var confirmarSaida by remember { mutableStateOf(false) }
+    val escopo = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
         try { dados = Repo.inicio() } catch (e: Exception) { if (dados == null) app.tratarErro(e) }
@@ -100,6 +106,33 @@ fun TelaMais(aoSair: () -> Unit) {
                 Spacer(Modifier.height(12.dp))
             }
             Cartao(espaco = 6.dp) {
+                Row(Modifier.fillMaxWidth().padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(40.dp).clip(RoundedCornerShape(13.dp)).background(Cores.Azul.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Rounded.DarkMode, contentDescription = null, tint = Cores.Azul)
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("Tema escuro", style = MaterialTheme.typography.titleSmall)
+                        Text("Vale no app e no site", style = MaterialTheme.typography.bodySmall)
+                    }
+                    Switch(
+                        checked = TemaApp.escuro,
+                        onCheckedChange = { novo ->
+                            TemaApp.aplicar(ctx, novo)
+                            escopo.launch {
+                                try {
+                                    Repo.salvarTema(novo)
+                                } catch (e: Exception) {
+                                    app.mostrar("Não consegui salvar o tema na sua conta. Vale só neste celular por enquanto.")
+                                }
+                            }
+                        },
+                        colors = SwitchDefaults.colors(checkedTrackColor = Cores.Azul),
+                    )
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Cartao(espaco = 6.dp) {
                 ItemMais(Icons.Rounded.Campaign, "Campanhas", "Tráfego pago", Cores.Azul) { app.ir(Tela.Campanhas) }
                 Divisor()
                 ItemMais(Icons.Rounded.Place, "Regiões e propostas", "O que vai em cada oportunidade", Cores.Violeta) { app.ir(Tela.RegioesPropostas) }
@@ -128,7 +161,7 @@ fun TelaMais(aoSair: () -> Unit) {
     if (confirmarSaida) {
         AlertDialog(
             onDismissRequest = { confirmarSaida = false },
-            containerColor = Color.White,
+            containerColor = Cores.Cartao,
             title = { Text("Sair da conta?") },
             text = { Text("Você para de receber os avisos neste celular até entrar de novo.") },
             confirmButton = {

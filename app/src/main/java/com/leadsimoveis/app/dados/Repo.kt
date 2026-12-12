@@ -1,5 +1,7 @@
 package com.leadsimoveis.app.dados
 
+import com.leadsimoveis.app.ui.TemaApp
+
 import android.content.Context
 import android.net.Uri
 import com.leadsimoveis.app.Api
@@ -48,7 +50,25 @@ object Repo {
         tratar(r)
     }
 
-    suspend fun inicio(): Inicio = Inicio.de(get("/api/app-celular/inicio")).also { ultimoInicio = it }
+    suspend fun inicio(): Inicio = Inicio.de(get("/api/app-celular/inicio")).also {
+        ultimoInicio = it
+        sincronizarTema(it.tema)
+    }
+
+    /** O tema salvo na conta manda: o app fica igual ao site. Conta sem escolha recebe o tema do app. */
+    private suspend fun sincronizarTema(daConta: String?) {
+        if (daConta != null) {
+            val escuro = daConta == "escuro"
+            if (escuro != TemaApp.escuro) withContext(Dispatchers.Main) { TemaApp.aplicar(ctx, escuro) }
+        } else {
+            try { salvarTema(TemaApp.escuro) } catch (e: Exception) { /* tenta de novo na próxima vez */ }
+        }
+    }
+
+    /** Grava na conta o tema escolhido no app (o site passa a abrir igual). */
+    suspend fun salvarTema(escuro: Boolean) {
+        post("/api/app-celular/tema", JSONObject().put("tema", if (escuro) "escuro" else "claro"))
+    }
 
     suspend fun lead(id: String): LeadDetalhe {
         val o = get("/api/app-celular/lead?id=" + Uri.encode(id))

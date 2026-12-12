@@ -158,7 +158,7 @@ fun TelaCampanhas() {
         ModalBottomSheet(
             onDismissRequest = { aberto = false },
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-            containerColor = Color.White,
+            containerColor = Cores.Cartao,
         ) {
             FolhaForm(if (c == null) "Nova campanha" else "Editar campanha") {
                 Campo("Nome da campanha", nome, { nome = it }, capitalizar = true)
@@ -286,7 +286,7 @@ fun TelaRegioesPropostas() {
                         ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(p.titulo, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-                                if (p.ativa) Etiqueta("Ativa", Cores.Verde, Cores.VerdeClaro) else Etiqueta("Inativa", Cores.Suave, Color.White)
+                                if (p.ativa) Etiqueta("Ativa", Cores.Verde, Cores.VerdeClaro) else Etiqueta("Inativa", Cores.Suave, Cores.Cartao)
                             }
                             Spacer(Modifier.height(4.dp))
                             Text(p.texto, fontSize = 13.sp, color = Cores.Suave, maxLines = 3)
@@ -309,7 +309,7 @@ fun TelaRegioesPropostas() {
         val r = regiaoEdit
         var nome by remember(r) { mutableStateOf(r?.nome ?: "") }
         var ativa by remember(r) { mutableStateOf(r?.ativa ?: true) }
-        ModalBottomSheet(onDismissRequest = { regiaoAberta = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Color.White) {
+        ModalBottomSheet(onDismissRequest = { regiaoAberta = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Cores.Cartao) {
             FolhaForm(if (r == null) "Nova região" else "Editar região") {
                 Campo("Nome da região", nome, { nome = it }, capitalizar = true)
                 LinhaSwitch("Região ativa", ativa) { ativa = it }
@@ -333,7 +333,7 @@ fun TelaRegioesPropostas() {
         var titulo by remember(p) { mutableStateOf(p?.titulo ?: "") }
         var texto by remember(p) { mutableStateOf(p?.texto ?: "Olá {primeiro_nome}! ") }
         var ativa by remember(p) { mutableStateOf(p?.ativa ?: true) }
-        ModalBottomSheet(onDismissRequest = { propostaAberta = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Color.White) {
+        ModalBottomSheet(onDismissRequest = { propostaAberta = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Cores.Cartao) {
             FolhaForm(if (p == null) "Nova proposta · ${r?.nome ?: ""}" else "Editar proposta") {
                 Campo("Título (só para você)", titulo, { titulo = it })
                 Campo("Texto da mensagem", texto, { texto = it }, linhas = 6)
@@ -500,7 +500,7 @@ private fun LinhaSwitch(texto: String, valor: Boolean, aoMudar: (Boolean) -> Uni
 private fun ConfirmarExclusao(titulo: String, texto: String, aoFechar: () -> Unit, aoConfirmar: () -> Unit) {
     AlertDialog(
         onDismissRequest = aoFechar,
-        containerColor = Color.White,
+        containerColor = Cores.Cartao,
         title = { Text(titulo) },
         text = { Text(texto) },
         confirmButton = {

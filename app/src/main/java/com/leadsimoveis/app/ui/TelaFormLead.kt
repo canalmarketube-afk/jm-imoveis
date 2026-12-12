@@ -184,8 +184,8 @@ fun Campo(
         ),
         shape = RoundedCornerShape(16.dp),
         colors = OutlinedTextFieldDefaults.colors(
-            focusedContainerColor = Color.White,
-            unfocusedContainerColor = Color.White,
+            focusedContainerColor = Cores.Cartao,
+            unfocusedContainerColor = Cores.Cartao,
             unfocusedBorderColor = Cores.Linha,
             focusedBorderColor = Cores.Azul,
         ),
@@ -199,7 +199,7 @@ fun OpcaoGrande(texto: String, ativo: Boolean, modifier: Modifier = Modifier, ao
         modifier
             .height(52.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(if (ativo) Cores.AzulClaro else Color.White)
+            .background(if (ativo) Cores.AzulClaro else Cores.Cartao)
             .border(if (ativo) 2.dp else 1.dp, if (ativo) Cores.Azul else Cores.Linha, RoundedCornerShape(16.dp))
             .clickable { aoClicar() },
         contentAlignment = Alignment.Center,
@@ -211,7 +211,7 @@ fun Seletor(rotulo: String, valor: String?, vazio: String, aoClicar: () -> Unit)
     Column {
         TituloSecao(rotulo, Modifier.padding(bottom = 8.dp))
         Row(
-            Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(16.dp)).background(Color.White)
+            Modifier.fillMaxWidth().height(56.dp).clip(RoundedCornerShape(16.dp)).background(Cores.Cartao)
                 .border(1.dp, Cores.Linha, RoundedCornerShape(16.dp)).clickable { aoClicar() }.padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -224,7 +224,7 @@ fun Seletor(rotulo: String, valor: String?, vazio: String, aoClicar: () -> Unit)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ListaEscolha(titulo: String, opcoes: List<Opcao>, selecionada: String?, dicaVazia: String, aoEscolher: (String?) -> Unit) {
-    ModalBottomSheet(onDismissRequest = { aoEscolher(selecionada) }, containerColor = Color.White) {
+    ModalBottomSheet(onDismissRequest = { aoEscolher(selecionada) }, containerColor = Cores.Cartao) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 32.dp).verticalScroll(rememberScrollState())) {
             Text(titulo, style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.height(8.dp))

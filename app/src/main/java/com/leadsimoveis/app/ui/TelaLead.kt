@@ -224,7 +224,7 @@ fun TelaLead(id: String) {
                         val minha = l.ultimaMsgDe == "eu"
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = if (minha) Arrangement.End else Arrangement.Start) {
                             Column(
-                                Modifier.clip(RoundedCornerShape(18.dp)).background(if (minha) Color(0xFFD9FDD3) else Cores.Fundo).padding(12.dp),
+                                Modifier.clip(RoundedCornerShape(18.dp)).background(if (minha) Cores.BalaoMeu else Cores.Fundo).padding(12.dp),
                             ) {
                                 Text(l.ultimaMsgTexto ?: "(mídia)", fontSize = 15.sp)
                                 Text("${if (minha) "Você" else "Cliente"} · ${Datas.curta(l.ultimaMsgEm)}", fontSize = 11.sp, color = Cores.Suave)
@@ -277,7 +277,7 @@ fun TelaLead(id: String) {
         }
 
         if (escolherFase) {
-            ModalBottomSheet(onDismissRequest = { escolherFase = false }, containerColor = Color.White) {
+            ModalBottomSheet(onDismissRequest = { escolherFase = false }, containerColor = Cores.Cartao) {
                 Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 32.dp)) {
                     Text("Mudar fase", style = MaterialTheme.typography.headlineSmall)
                     Spacer(Modifier.height(8.dp))
@@ -307,7 +307,7 @@ fun TelaLead(id: String) {
         if (confirmarExclusao) {
             AlertDialog(
                 onDismissRequest = { confirmarExclusao = false },
-                containerColor = Color.White,
+                containerColor = Cores.Cartao,
                 title = { Text("Excluir ${l.nome}?") },
                 text = { Text("O lead sai do funil e os envios que ainda estão na fila são cancelados.") },
                 confirmButton = {
@@ -333,7 +333,7 @@ fun TelaLead(id: String) {
             var obs by remember { mutableStateOf(l.agendamentoObs ?: "") }
             AlertDialog(
                 onDismissRequest = { agendarEm = null },
-                containerColor = Color.White,
+                containerColor = Cores.Cartao,
                 title = { Text("Agendar visita") },
                 text = {
                     Column {

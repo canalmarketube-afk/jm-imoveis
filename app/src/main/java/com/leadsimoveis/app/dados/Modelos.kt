@@ -105,6 +105,8 @@ data class Painel(val robo: Robo, val naFila: Int, val enviadosHoje: Int, val co
 data class Inicio(
     val email: String,
     val nome: String,
+    /** "escuro", "claro" ou null (conta ainda não escolheu). */
+    val tema: String?,
     val painel: Painel,
     val leads: List<Lead>,
     val campanhas: List<Opcao>,
@@ -116,6 +118,7 @@ data class Inicio(
             return Inicio(
                 email = u.s("email") ?: "",
                 nome = u.s("nome") ?: "",
+                tema = u.s("tema")?.takeIf { it == "escuro" || it == "claro" },
                 painel = Painel.de(o.optJSONObject("painel") ?: JSONObject()),
                 leads = o.lista("leads").map { Lead.de(it) },
                 campanhas = o.lista("campanhas").map { Opcao(it.s("id") ?: "", it.s("nome") ?: "", it.b("ativa")) },

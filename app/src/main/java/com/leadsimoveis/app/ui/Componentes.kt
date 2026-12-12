@@ -201,7 +201,7 @@ fun BotaoContorno(texto: String, cor: Color = Cores.Texto, modifier: Modifier = 
             .height(48.dp)
             .clip(RoundedCornerShape(14.dp))
             .border(1.dp, Cores.Linha, RoundedCornerShape(14.dp))
-            .background(Color.White)
+            .background(Cores.Cartao)
             .clickable(enabled = habilitado) { aoClicar() }
             .padding(horizontal = 16.dp),
         contentAlignment = Alignment.Center,

@@ -129,7 +129,7 @@ fun TelaAvisos(aoContarAvisos: (Int) -> Unit) {
         }
 
         Row(
-            Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth().clip(CircleShape).background(Color.White).padding(4.dp),
+            Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth().clip(CircleShape).background(Cores.Cartao).padding(4.dp),
         ) {
             Aba("Abertos", !historico, Modifier.weight(1f)) { historico = false }
             Aba("Histórico", historico, Modifier.weight(1f)) { historico = true }
@@ -168,9 +168,9 @@ fun TelaAvisos(aoContarAvisos: (Int) -> Unit) {
 @Composable
 private fun Aba(texto: String, ativo: Boolean, modifier: Modifier, aoClicar: () -> Unit) {
     Box(
-        modifier.height(40.dp).clip(CircleShape).background(if (ativo) Cores.Barra else Color.Transparent).clickable { aoClicar() },
+        modifier.height(40.dp).clip(CircleShape).background(if (ativo) Cores.Texto else Color.Transparent).clickable { aoClicar() },
         contentAlignment = Alignment.Center,
-    ) { Text(texto, color = if (ativo) Color.White else Cores.Suave, fontWeight = FontWeight.SemiBold, fontSize = 14.sp) }
+    ) { Text(texto, color = if (ativo) Cores.SobreCor else Cores.Suave, fontWeight = FontWeight.SemiBold, fontSize = 14.sp) }
 }
 
 private data class EstiloAviso(val icone: ImageVector, val cor: Color, val fundo: Color)

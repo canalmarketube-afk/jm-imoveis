@@ -159,7 +159,7 @@ fun TelaInicio(aoContarAvisos: (Int) -> Unit, chave: Int) {
     }
 
     if (verErro) {
-        ModalBottomSheet(onDismissRequest = { verErro = false }, containerColor = Color.White) {
+        ModalBottomSheet(onDismissRequest = { verErro = false }, containerColor = Cores.Cartao) {
             DetalheErroRobo(d.painel.robo) { verErro = false }
         }
     }
@@ -171,9 +171,9 @@ fun PilulaRobo(r: Robo) {
     val desligado = r.status?.lowercase()?.startsWith("desligado pelo") == true
     val (cor, fundo, texto) = when {
         online -> Triple(Cores.Verde, Cores.VerdeClaro, "Robô online")
-        r.ultimoContato == null -> Triple(Cores.Suave, Color(0xFFEEF2F6), "Sem robô")
-        desligado -> Triple(Cores.Suave, Color(0xFFEEF2F6), "Desligado")
-        else -> Triple(Cores.Suave, Color(0xFFEEF2F6), "Robô offline")
+        r.ultimoContato == null -> Triple(Cores.Suave, Cores.Cinza, "Sem robô")
+        desligado -> Triple(Cores.Suave, Cores.Cinza, "Desligado")
+        else -> Triple(Cores.Suave, Cores.Cinza, "Robô offline")
     }
     Row(
         Modifier.clip(CircleShape).background(fundo).padding(horizontal = 12.dp, vertical = 7.dp),
@@ -269,7 +269,7 @@ fun DetalheErroRobo(r: Robo, aoFechar: () -> Unit) {
         Text(
             "💡 $dica",
             fontSize = 14.sp,
-            color = Color(0xFF78350F),
+            color = Cores.AmbarTexto,
             modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Cores.AmbarClaro).padding(14.dp),
         )
         if (r.leituraProximaEm != null) {
@@ -296,7 +296,7 @@ private fun Resumo(d: Inicio) {
 @Composable
 private fun Numero(rotulo: String, valor: Int, cor: Color, modifier: Modifier, aoClicar: () -> Unit) {
     Column(
-        modifier.clip(RoundedCornerShape(18.dp)).background(Color.White).clickable { aoClicar() }.padding(14.dp),
+        modifier.clip(RoundedCornerShape(18.dp)).background(Cores.Cartao).clickable { aoClicar() }.padding(14.dp),
     ) {
         Text("$valor", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = cor)
         Text(rotulo, fontSize = 12.sp, color = Cores.Suave, fontWeight = FontWeight.Medium)
@@ -306,7 +306,7 @@ private fun Numero(rotulo: String, valor: Int, cor: Color, modifier: Modifier, a
 @Composable
 fun CampoBusca(valor: String, aoMudar: (String) -> Unit, modifier: Modifier = Modifier) {
     Row(
-        modifier.fillMaxWidth().height(50.dp).clip(RoundedCornerShape(16.dp)).background(Color.White).padding(horizontal = 14.dp),
+        modifier.fillMaxWidth().height(50.dp).clip(RoundedCornerShape(16.dp)).background(Cores.Cartao).padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icons.Rounded.Search, contentDescription = null, tint = Cores.Suave)
@@ -335,7 +335,7 @@ private fun ChipsFases(leads: List<Lead>, selecionada: String?, aoEscolher: (Str
 private fun Chip(texto: String, numero: Int, ativo: Boolean, cor: Color, aoClicar: () -> Unit) {
     Row(
         Modifier.clip(CircleShape)
-            .background(if (ativo) cor else Color.White)
+            .background(if (ativo) cor else Cores.Cartao)
             .border(1.dp, if (ativo) cor else Cores.Linha, CircleShape)
             .clickable { aoClicar() }
             .padding(horizontal = 14.dp, vertical = 9.dp),
@@ -345,9 +345,9 @@ private fun Chip(texto: String, numero: Int, ativo: Boolean, cor: Color, aoClica
             Box(Modifier.size(8.dp).clip(CircleShape).background(cor))
             Spacer(Modifier.width(6.dp))
         }
-        Text(texto, color = if (ativo) Color.White else Cores.Texto, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+        Text(texto, color = if (ativo) Cores.SobreCor else Cores.Texto, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
         Spacer(Modifier.width(6.dp))
-        Text("$numero", color = if (ativo) Color(0xCCFFFFFF) else Cores.Suave, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+        Text("$numero", color = if (ativo) Cores.SobreCor.copy(alpha = 0.8f) else Cores.Suave, fontWeight = FontWeight.Bold, fontSize = 13.sp)
     }
 }
 
@@ -378,7 +378,7 @@ fun CartaoLead(lead: Lead, modifier: Modifier = Modifier, aoClicar: () -> Unit) 
             ) {
                 Icon(Icons.Rounded.Event, contentDescription = null, tint = Cores.Verde, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Visita ${Datas.curta(lead.agendamentoEm)}", color = Color(0xFF065F46), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text("Visita ${Datas.curta(lead.agendamentoEm)}", color = Cores.VerdeTexto, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
             }
         }
         if (lead.ultimaMsgEm != null) {

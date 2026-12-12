@@ -12,12 +12,15 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.leadsimoveis.app.dados.Repo
 import com.leadsimoveis.app.ui.AppLeads
 import com.leadsimoveis.app.ui.Tela
+import com.leadsimoveis.app.ui.TemaApp
+import androidx.core.view.WindowCompat
 
 /** Tela única do app: tudo é desenhado em Compose (sem WebView). */
 class MainActivity : ComponentActivity() {
@@ -32,6 +35,7 @@ class MainActivity : ComponentActivity() {
         )
         super.onCreate(savedInstanceState)
         Repo.ctx = applicationContext
+        TemaApp.carregar(this)
         logado = Sessao.token(this) != null
 
         Notificador.criarCanal(this)
@@ -41,6 +45,14 @@ class MainActivity : ComponentActivity() {
         if (!tratarLogin(intent)) telaInicial = telaDoAviso(intent)
 
         setContent {
+            // Ícones da barra de status: escuros no tema claro, claros no escuro (e na tela de login).
+            val iconesEscuros = logado && !TemaApp.escuro
+            SideEffect {
+                WindowCompat.getInsetsController(window, window.decorView).apply {
+                    isAppearanceLightStatusBars = iconesEscuros
+                    isAppearanceLightNavigationBars = iconesEscuros
+                }
+            }
             AppLeads(
                 logado = logado,
                 telaInicial = telaInicial,
