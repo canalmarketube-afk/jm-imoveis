@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.Event
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.material.icons.rounded.PersonAdd
+import androidx.compose.material.icons.rounded.Badge
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -180,6 +181,7 @@ private fun estilo(tipo: String) = when (tipo) {
     "oportunidade" -> EstiloAviso(Icons.Rounded.CardGiftcard, Cores.Violeta, Cores.VioletaClaro)
     "comparecimento" -> EstiloAviso(Icons.Rounded.Event, Cores.Verde, Cores.VerdeClaro)
     "numero_novo" -> EstiloAviso(Icons.Rounded.PersonAdd, Cores.WhatsApp, Cores.VerdeClaro)
+    "nome_sugerido" -> EstiloAviso(Icons.Rounded.Badge, Cores.Violeta, Cores.VioletaClaro)
     else -> EstiloAviso(Icons.Rounded.Info, Cores.Azul, Cores.AzulClaro)
 }
 
@@ -219,6 +221,10 @@ private fun CartaoAviso(a: Aviso, ocupado: Boolean, historico: Boolean, aoAbrir:
                 "oportunidade" -> {
                     BotaoCheio("Enviar proposta", Cores.Violeta, Modifier.weight(1f), !ocupado) { aoAgir("oportunidade", "Proposta na fila. O robô envia em instantes.") }
                     BotaoContorno("Ignorar", modifier = Modifier.weight(0.6f), habilitado = !ocupado) { aoAgir("ignorar", "Aviso ignorado") }
+                }
+                "nome_sugerido" -> {
+                    BotaoCheio("Usar esse nome", Cores.Verde, Modifier.weight(1f), !ocupado) { aoAgir("usar_nome", "Nome salvo no lead.") }
+                    BotaoContorno("Não", modifier = Modifier.weight(0.6f), habilitado = !ocupado) { aoAgir("ignorar", "Certo, o lead continua sem nome.") }
                 }
                 "numero_novo" -> {
                     BotaoCheio("Sim", Cores.Verde, Modifier.weight(1f), !ocupado) {

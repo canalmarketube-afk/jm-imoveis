@@ -25,6 +25,7 @@ object Notificador {
         "oportunidade" to listOf("oportunidade" to "Enviar oportunidade", "ignorar" to "Ignorar"),
         "comparecimento" to listOf("compareceu" to "Compareceu", "nao_compareceu" to "Não compareceu"),
         "numero_novo" to listOf("nao_lead" to "Não"),
+        "nome_sugerido" to listOf("usar_nome" to "Usar esse nome", "ignorar" to "Não"),
     )
 
     fun criarCanal(ctx: Context) {
