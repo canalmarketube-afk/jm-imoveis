@@ -237,3 +237,29 @@ data class Cadastros(
         }
     }
 }
+
+/** Dados para a mensagem do agendamento no grupo do WhatsApp. */
+data class DadosGrupo(val campos: Map<String, String>, val opcoes: Map<String, List<String>>, val enviadoEm: String?) {
+    companion object {
+        val CAMPOS = listOf("data", "horario", "endereco", "nome", "telefone", "midia", "agente", "grupo")
+        fun de(o: org.json.JSONObject): DadosGrupo {
+            val c = o.optJSONObject("campos") ?: org.json.JSONObject()
+            val op = o.optJSONObject("opcoes") ?: org.json.JSONObject()
+            val opcoes = listOf("endereco", "agente", "midia", "grupo").associateWith { k ->
+                val arr = op.optJSONArray(k)
+                if (arr == null) emptyList() else (0 until arr.length()).map { arr.optString(it) }.filter { it.isNotBlank() }
+            }
+            return DadosGrupo(
+                campos = CAMPOS.associateWith { c.optString(it, "").let { v -> if (v == "null") "" else v } },
+                opcoes = opcoes,
+                enviadoEm = o.optString("enviado_em", "").takeIf { it.isNotBlank() && it != "null" },
+            )
+        }
+
+        /** Igual à do site: "AGENDAMENTO DE VISITA" com uma linha em branco entre os campos. */
+        fun montarMensagem(c: Map<String, String>): String {
+            val rotulos = listOf("data" to "DATA", "horario" to "HORÁRIO", "endereco" to "END", "nome" to "NOME", "telefone" to "TELEFONE", "midia" to "MIDIA", "agente" to "AGENTE")
+            return (listOf("AGENDAMENTO DE VISITA") + rotulos.map { (k, r) -> "$r: ${(c[k] ?: "").trim()}" }).joinToString("\n\n")
+        }
+    }
+}

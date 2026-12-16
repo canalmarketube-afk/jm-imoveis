@@ -81,6 +81,7 @@ fun TelaLead(id: String) {
     var escolherFase by remember { mutableStateOf(false) }
     var confirmarExclusao by remember { mutableStateOf(false) }
     var agendarEm by remember { mutableStateOf<LocalDateTime?>(null) }
+    var abrirGrupo by remember { mutableStateOf(false) }
 
     LaunchedEffect(id, recarregar) {
         try {
@@ -197,6 +198,8 @@ fun TelaLead(id: String) {
                                 executar("Marcado: não compareceu. A mensagem de reagendamento foi para a fila.") { Repo.acaoLead(id, "nao_compareceu") }
                             }
                         }
+                        Spacer(Modifier.height(10.dp))
+                        BotaoContorno("👥  Enviar agendamento para o grupo", Cores.Azul, Modifier.fillMaxWidth(), !ocupado) { abrirGrupo = true }
                     }
                 }
             }
@@ -302,6 +305,10 @@ fun TelaLead(id: String) {
                     }
                 }
             }
+        }
+
+        if (abrirGrupo) {
+            FolhaGrupoAgendamento(id, aoFechar = { abrirGrupo = false }, aoEnviar = { abrirGrupo = false; recarregar++ })
         }
 
         if (confirmarExclusao) {

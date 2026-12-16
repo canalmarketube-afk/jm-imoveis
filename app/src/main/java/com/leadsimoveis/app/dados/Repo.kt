@@ -92,6 +92,17 @@ object Repo {
 
     suspend fun excluirLead(id: String) { post("/api/app-celular/lead", JSONObject().put("operacao", "excluir").put("id", id)) }
 
+    /** Agendamento para o grupo do WhatsApp: campos já preenchidos + opções já usadas. */
+    suspend fun dadosGrupo(leadId: String): DadosGrupo =
+        DadosGrupo.de(get("/api/app-celular/grupo?id=" + java.net.URLEncoder.encode(leadId, "UTF-8")))
+
+    /** Coloca a mensagem "AGENDAMENTO DE VISITA" na fila do robô, com destino o grupo. */
+    suspend fun enviarGrupo(leadId: String, campos: Map<String, String>) {
+        val corpo = JSONObject().put("lead_id", leadId)
+        campos.forEach { (k, v) -> corpo.put(k, v.trim()) }
+        post("/api/app-celular/grupo", corpo)
+    }
+
     suspend fun agendar(id: String, quandoIso: String, obs: String) {
         post("/api/app-celular/lead", JSONObject().put("operacao", "agendar").put("id", id).put("agendamento_em", quandoIso).put("obs", obs))
     }
