@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AttachFile
+import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -167,8 +168,21 @@ private fun CartaoEnvio(e: Envio, ocupado: Boolean, aoAbrir: () -> Unit, aoCance
             Etiqueta(statusEnvio(e.status), cor, fundo)
         }
         Spacer(Modifier.height(10.dp))
-        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Cores.Fundo).padding(12.dp)) {
-            Text(e.texto, fontSize = 14.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
+        if (e.enviarComo != "texto") {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.Mic, contentDescription = null, tint = Cores.VerdeTexto, modifier = Modifier.padding(end = 4.dp))
+                Text(
+                    if (e.enviarComo == "audio") "Vai como áudio gravado" else "Áudio gravado + texto",
+                    fontSize = 13.sp,
+                    color = Cores.VerdeTexto,
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+        if (e.enviarComo != "audio") {
+            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Cores.Fundo).padding(12.dp)) {
+                Text(e.texto, fontSize = 14.sp, maxLines = 4, overflow = TextOverflow.Ellipsis)
+            }
         }
         if (e.arquivoNome != null) {
             Spacer(Modifier.height(8.dp))

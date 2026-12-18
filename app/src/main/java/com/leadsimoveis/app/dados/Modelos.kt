@@ -28,6 +28,9 @@ data class Lead(
     val ultimaMsgEm: String?,
     val ultimaMsgDe: String?,
     val ultimaMsgTexto: String?,
+    /** Link temporário do áudio da última mensagem (vem só na tela do lead). */
+    val ultimaMsgAudioUrl: String? = null,
+    val ultimaMsgAudioDuracao: Int = 0,
     val agendamentoEm: String?,
     val agendamentoObs: String?,
     val observacoes: String?,
@@ -52,6 +55,8 @@ data class Lead(
             ultimaMsgEm = o.s("ultima_msg_em"),
             ultimaMsgDe = o.s("ultima_msg_de"),
             ultimaMsgTexto = o.s("ultima_msg_texto"),
+            ultimaMsgAudioUrl = o.s("ultima_msg_audio_url"),
+            ultimaMsgAudioDuracao = o.n("ultima_msg_audio_duracao"),
             agendamentoEm = o.s("agendamento_em"),
             agendamentoObs = o.s("agendamento_obs"),
             observacoes = o.s("observacoes"),
@@ -140,6 +145,8 @@ data class Envio(
     val erro: String?,
     val criadoEm: String?,
     val enviadoEm: String?,
+    /** "texto", "audio" ou "texto_audio" */
+    val enviarComo: String = "texto",
 ) {
     companion object {
         fun de(o: JSONObject) = Envio(
@@ -154,6 +161,7 @@ data class Envio(
             erro = o.s("erro"),
             criadoEm = o.s("criado_em") ?: o.s("created_date"),
             enviadoEm = o.s("enviado_em"),
+            enviarComo = o.s("enviar_como") ?: "texto",
         )
     }
 }

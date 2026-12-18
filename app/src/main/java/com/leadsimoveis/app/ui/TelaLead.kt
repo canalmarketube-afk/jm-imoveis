@@ -229,7 +229,12 @@ fun TelaLead(id: String) {
                             Column(
                                 Modifier.clip(RoundedCornerShape(18.dp)).background(if (minha) Cores.BalaoMeu else Cores.Fundo).padding(12.dp),
                             ) {
-                                Text(l.ultimaMsgTexto ?: "(mídia)", fontSize = 15.sp)
+                                val audio = l.ultimaMsgAudioUrl
+                                if (audio != null) {
+                                    PlayerAudio(audio, l.ultimaMsgAudioDuracao)
+                                } else {
+                                    Text(l.ultimaMsgTexto ?: "(mídia)", fontSize = 15.sp)
+                                }
                                 Text("${if (minha) "Você" else "Cliente"} · ${Datas.curta(l.ultimaMsgEm)}", fontSize = 11.sp, color = Cores.Suave)
                             }
                         }
